@@ -3,7 +3,7 @@ export const STAGES=['Pendent','Validant requisits','En preparació','Presentada
 export const DEFAULT_WEIGHTS=[40,25,20,15];
 export function score(row,weights){const sum=weights.reduce((a,b)=>a+b,0);return sum?Math.round(row.scores.reduce((v,s,i)=>v+s*weights[i],0)/sum*20):null;}
 export function todayMadrid(now=new Date()){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(now);}
-export function status(row,now=new Date()){if(row.status==='Oberta'&&row.deadline&&new Date(row.deadline)<now)return 'Tancada';return row.status;}
+export function status(row,now=new Date()){if(row.opens){const today=todayMadrid(now);return today<row.opens?'Anunciada':today<=row.deadline?'Oberta':'Tancada'}if(row.status==='Oberta'&&row.deadline&&new Date(row.deadline)<now)return 'Tancada';return row.status;}
 export function rank(rows,weights,work={}){return rows.filter(r=>r.kind==='Subvenció'&&work[r.id]?.stage!=='Descartada'&&r.gate!=='No elegible').map(r=>({...r,score:score(r,weights)})).sort((a,b)=>(b.score??-1)-(a.score??-1)||a.name.localeCompare(b.name,'ca'));}
 export function budget(total,rate,cap,advance,hours,hourly){const grant=Math.min(total*rate/100,cap);return{grant,own:total-grant,initial:Math.max(0,total-grant*advance/100),admin:hours*hourly};}
 export function cell(value){let s=String(value??'');if(/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';}
