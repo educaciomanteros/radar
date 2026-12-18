@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/model.test.mjs && node --test tests/festivals.test.mjs tests/matrix.test.mjs tests/universities.test.mjs"
+    "test": "node --test access/worker.test.mjs && node tests/model.test.mjs && node --test tests/festivals.test.mjs tests/matrix.test.mjs tests/universities.test.mjs"
+  },
+  "dependencies": {
+    "jose": "6.3.1"
   }
 }

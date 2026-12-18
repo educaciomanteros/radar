@@ -8,7 +8,7 @@ Repositori privat amb el projecte complet a l’arrel: festivals, finançament, 
 | --- | --- |
 | Portada unificada | `dist/index.html`, `dist/hub.mjs`, `dist/hub.css` |
 | Festivals | `dist/festivals/` · 16 fitxes inicials |
-| Finançament | `dist/economia/` · 32 línies amb fonts i criteris |
+| Finançament | `dist/economia/` · 40 línies amb fonts i criteris |
 | Matriu de subvencions | `dist/matriu/` · pressupostos, candidatures, cobraments i imputacions |
 | Universitats i escoles | `dist/universitats/` · 46 unitats de 45 institucions |
 | Proves | `tests/` |
@@ -49,6 +49,7 @@ No hi ha publicació automàtica des de GitHub. El web privat existent continua 
 
 Les bases econòmica i universitària tenen les dates de consulta i les limitacions indicades a les seves fitxes. Les oportunitats, els contactes i els terminis necessiten revisió abans d’actuar. La base universitària és una selecció prioritzada internacional, no un cens exhaustiu. Les puntuacions i les propostes són valoracions editorials.
 
-## Accés Google sol·licitat
 
-Llista de dos comptes amb rol de consulta a `access/google-access.json`. **Pendent d’activació**: no és un mecanisme d’autenticació operatiu. Vegeu [requisits i estat real](docs/ACCES_GOOGLE.md). El web continua privat amb l’accés existent fins que Google estigui configurat i verificat.
+## Accés Google · pendent d’activació
+
+El Worker comprova els permisos abans de lliurar els fitxers. Vegeu [activació i proves](docs/ACCES_GOOGLE.md). El repositori és la font principal del Radar.
